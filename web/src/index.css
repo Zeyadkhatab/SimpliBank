@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SimpliBank — Revolut-inspired modern fintech design system.
+   All colors HSL. */
+
+@layer base {
+  :root {
+    /* Core surfaces — deep midnight navy */
+    --background: 222 39% 7%;
+    --foreground: 180 20% 96%;
+
+    --card: 222 32% 11%;
+    --card-foreground: 180 20% 96%;
+
+    --popover: 222 35% 9%;
+    --popover-foreground: 180 20% 96%;
+
+    /* Brand: electric mint */
+    --primary: 158 84% 52%;
+    --primary-foreground: 222 47% 8%;
+    --primary-glow: 158 95% 65%;
+
+    /* Secondary: indigo violet */
+    --secondary: 248 60% 60%;
+    --secondary-foreground: 180 20% 96%;
+
+    --muted: 222 25% 16%;
+    --muted-foreground: 215 16% 65%;
+
+    --accent: 280 85% 65%;
+    --accent-foreground: 222 47% 8%;
+
+    --destructive: 350 90% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 158 84% 52%;
+    --warning: 40 95% 60%;
+
+    --border: 222 25% 18%;
+    --input: 222 28% 14%;
+    --ring: 158 84% 52%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(158 84% 52%) 0%, hsl(190 90% 55%) 50%, hsl(248 80% 65%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(222 32% 13%) 0%, hsl(222 35% 9%) 100%);
+    --gradient-accent: linear-gradient(120deg, hsl(280 85% 65%), hsl(330 90% 65%));
+    --gradient-mint: linear-gradient(135deg, hsl(158 84% 52%), hsl(180 80% 55%));
+    --gradient-radial: radial-gradient(ellipse at top, hsl(158 84% 52% / 0.15), transparent 60%);
+
+    /* Shadows */
+    --shadow-glow: 0 0 60px hsl(158 84% 52% / 0.35);
+    --shadow-card: 0 20px 50px -20px hsl(222 80% 2% / 0.8);
+    --shadow-elevated: 0 30px 80px -20px hsl(158 84% 52% / 0.25);
+
+    /* Motion */
+    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+    --transition-smooth: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+
+    --sidebar-background: 222 39% 7%;
+    --sidebar-foreground: 180 20% 96%;
+    --sidebar-primary: 158 84% 52%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 222 25% 14%;
+    --sidebar-accent-foreground: 180 20% 96%;
+    --sidebar-border: 222 25% 18%;
+    --sidebar-ring: 158 84% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, hsl(158 84% 52% / 0.18), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, hsl(248 80% 60% / 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-gradient-hero {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-card { background: var(--gradient-card); }
+  .bg-gradient-mint { background: var(--gradient-mint); }
+  .bg-gradient-accent { background: var(--gradient-accent); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+
+  .glass {
+    background: hsl(222 32% 11% / 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid hsl(180 20% 96% / 0.06);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(180 20% 96% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(180 20% 96% / 0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 30px hsl(158 84% 52% / 0.3); }
+  50% { box-shadow: 0 0 60px hsl(158 84% 52% / 0.6); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up 0.7s var(--ease-out-expo) both; }
